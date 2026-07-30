@@ -4,6 +4,7 @@ import { user } from "./api/mock";
 import type { User } from "./types/user";
 import UserCard from "./components/user/UserCard";
 import { useQuery } from "@tanstack/react-query";
+import { useUsers } from "./hooks/useUsers";
 
 type Post = {
   userId: number;
@@ -13,17 +14,19 @@ type Post = {
 }
 
 function App() {
-  const {data, isLoading} = useQuery<Post[]>({
-    queryKey: ["test"],
-    queryFn: async () => {
-      const res = await fetch("https://jsonplaceholder.typicode.com/posts")
-      const data = await res.json()
-      if(!res.ok) {
-        throw new Error('에러 발생')
-      }
-      return data
-    }
-  })
+  // const {data, isLoading} = useQuery<Post[]>({
+  //   queryKey: ["test"],
+  //   queryFn: async () => {
+  //     const res = await fetch("https://jsonplaceholder.typicode.com/posts")
+  //     const data = await res.json()
+  //     if(!res.ok) {
+  //       throw new Error('에러 발생')
+  //     }
+  //     return data
+  //   }
+  // })
+
+  const {data, isLoading, error} = useUsers();
 
   console.log("query", data)
 
